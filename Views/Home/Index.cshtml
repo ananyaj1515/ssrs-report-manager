@@ -1,0 +1,23 @@
+﻿@model List<SSRSReportManager.Models.ReportModel>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h2 class="display-4">Available Reports</h2>
+    @using (Html.BeginForm("Parameters", "Report", FormMethod.Get))
+    {
+        <select name="reportPath" class="form-control">
+            <option value="">-- Select a Report --</option>
+            @foreach (var report in Model)
+            {
+                <option value="@report.Path">@report.Name</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Load Parameters
+        </button>
+    }
+
+</div>
