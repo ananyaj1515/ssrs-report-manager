@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SSRSReportManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+003bf4c9ff02965e2b8c202cbfc4681b9a5140c4")]
 [assembly: System.Reflection.AssemblyProductAttribute("SSRSReportManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SSRSReportManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

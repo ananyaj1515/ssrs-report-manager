@@ -98,4 +98,4 @@ C:\Users\devadmin\source\repos\SSRSReportManager\SSRSReportManager\obj\Debug\net
 C:\Users\devadmin\source\repos\SSRSReportManager\SSRSReportManager\bin\Debug\net10.0\Newtonsoft.Json.dll
 C:\Users\devadmin\source\repos\SSRSReportManager\SSRSReportManager\obj\Debug\net10.0\SSRSReportManager.csproj.AssemblyReference.cache
 C:\Users\devadmin\source\repos\SSRSReportManager\SSRSReportManager\obj\Debug\net10.0\SSRSRepo.873EB2FA.Up2Date
-C:\Users\devadmin\source\repos\SSRSReportManager\SSRSReportManager\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\devadmin\source\repos\SSRSReportManager\SSRSReportManager\obj\Debug\net10.0\SSRSReportManager.sourcelink.json

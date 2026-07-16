@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model List<SSRSReportManager.Models.ParameterModel>
+<div class="container">
+<h2> Report Parameters</h2>
+<p>@ViewBag.ReportPath</p>
+
+<form method ="post" action="/Report/RunReport">
+
+    @foreach (var param in Model)
+    {
+       <div class="mb-3">
+           <label>@param.DisplayName</label>
+            @if (param.DataType == "Boolean")
+            {
+                <input type="checkbox" name="@param.Name" value="true"/>
+            }
+            else if (param.IsMultiValue && param.ValidValues.Any())
+            {
+                <select name="@param.Name" multiple class="form-control">
+                    @foreach (var val in param.ValidValues)
+                    {
+                        <option value="@val">@val</option>
+                    }
+                    
+                </select>        
+            } 
+            else if (param.DataType == "DateTime")
+            {
+                <input type="date" name="@param.Name" class="form-control" />
+            }
+            else if (param.DataType == "Integer") {
+                <input type="number" name="@param.Name" class="form-control"/>
+            }
+            else if (param.IsNullable)
+            {
+                 <input type="text" name="@param.Name" class="form-control" placeholder="Optional"/>
+            }
+            else
+            {
+                <input type="text" name="@param.Name" class="form-control" />
+            }
+            </div>
+    }
+        <button type="submit" class="btn btn-primary" />Run Report</button>
+</form>
+</div>
