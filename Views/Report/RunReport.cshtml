@@ -1,0 +1,28 @@
+﻿@model List<SSRSReportManager.Models.ParameterModel>
+
+@{
+    ViewData["Title"] = "Report Viewer";
+}
+
+<div class="container mt-3">
+    <h2>@ViewBag.ReportPath</h2>
+
+    <div class="alert @(ViewBag.IsSnapshot == true ?
+                "alert-success" : "alert-info")">
+        @ViewBag.Message
+    </div>
+
+    @* Debug info — remove after testing *@
+    <div class="alert alert-warning">
+        <p>HistoryId: @ViewBag.DebugHistoryId</p>
+        <p>Raw Response: @ViewBag.DebugResponse</p>
+    </div>
+
+    <a href="/Home/Index" class="btn btn-secondary mb-3">
+        ← Back to Reports
+    </a>
+
+    <div class="report-container mt-3">
+        @Html.Raw(ViewBag.ReportHtml)
+    </div>
+</div>
