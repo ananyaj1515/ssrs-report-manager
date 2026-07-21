@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "6VypJbmN8PE=",
+  "dgSpecHash": "SS0AwRfJWIk=",
   "success": true,
   "projectFilePath": "C:\\Users\\devadmin\\source\\repos\\SSRSReportManager\\SSRSReportManager\\SSRSReportManager.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\devadmin\\.nuget\\packages\\htmlagilitypack\\1.12.4\\htmlagilitypack.1.12.4.nupkg.sha512",
     "C:\\Users\\devadmin\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.13\\microsoft.bcl.cryptography.9.0.13.nupkg.sha512",
     "C:\\Users\\devadmin\\.nuget\\packages\\microsoft.data.sqlclient\\7.0.2\\microsoft.data.sqlclient.7.0.2.nupkg.sha512",
     "C:\\Users\\devadmin\\.nuget\\packages\\microsoft.data.sqlclient.extensions.abstractions\\7.0.2\\microsoft.data.sqlclient.extensions.abstractions.7.0.2.nupkg.sha512",

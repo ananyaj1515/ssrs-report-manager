@@ -3,6 +3,7 @@
 using Microsoft.Data.SqlClient;
 using Newtonsoft.Json;
 using SSRSReportManager.Models;
+using HtmlAgilityPack;
 
 public class SSRSService
 {
@@ -170,9 +171,9 @@ public class SSRSService
         {
             con.Open();
             string query = @"INSERT INTO SnapshotParameters 
-                (ReportPath, HistoryId, CreatedDate, ParametersJson)
+                (ReportPath, HistoryId, CreatedDate, ParametersJson, ExpiryDate)
                 VALUES
-                (@ReportPath, @HistoryId, @CreatedDate, @ParametersJson)";
+                (@ReportPath, @HistoryId, @CreatedDate, @ParametersJson, @ExpiryDate)";
 
             using (var cmd = new SqlCommand(query, con))
             {
@@ -184,6 +185,8 @@ public class SSRSService
                     "@CreatedDate", DateTime.UtcNow);
                 cmd.Parameters.AddWithValue(
                     "@ParametersJson", paramsJson);
+                cmd.Parameters.AddWithValue(
+                    "@ExpiryDate", DateTime.UtcNow.AddHours(24));
                 cmd.ExecuteNonQuery();
             }
         }
@@ -200,7 +203,8 @@ public class SSRSService
             string query = @"SELECT HistoryId, CreatedDate, 
                 ParametersJson
                 FROM SnapshotParameters
-                WHERE ReportPath = @ReportPath";
+                WHERE ReportPath = @ReportPath
+                AND ExpiryDate > GETUTCDATE()";
 
             using (var cmd = new SqlCommand(query, con))
             {
@@ -230,6 +234,7 @@ public class SSRSService
     }
 
 
+
     public string RenderReport(
     string reportPath,
     List<ParameterModel> parameters,
@@ -241,13 +246,10 @@ public class SSRSService
                 .TrimStart('/')
                 .Replace(" ", "%20");
 
-            // Use HTMLFragment instead of HTML4.0
-            // This returns just the table without toolbar
+            // Use CSV format instead of HTML
             string url = "http://localhost/ReportServer?/" +
                 encodedPath +
-                "&rs:Command=Render&rs:Format=HTML4.0" +
-                "&rc:Toolbar=false" +      // hide toolbar
-                "&rc:Parameters=false";    // hide parameter bar
+                "&rs:Command=Render&rs:Format=CSV";
 
             if (!string.IsNullOrEmpty(snapshotId))
             {
@@ -276,20 +278,74 @@ public class SSRSService
             }
 
             var response = client.GetAsync(url).Result;
-            string html = response.Content
+            string csv = response.Content
                 .ReadAsStringAsync().Result;
 
-            // Extract just body content
-            int bodyStart = html.IndexOf("<body");
-            int bodyEnd = html.LastIndexOf("</body>") + 7;
-
-            if (bodyStart >= 0 && bodyEnd > bodyStart)
-            {
-                html = html.Substring(
-                    bodyStart, bodyEnd - bodyStart);
-            }
-
-            return html;
+            return ConvertCsvToTable(csv);
         }
+    }
+
+    private string ConvertCsvToTable(string csv)
+    {
+        var result = new System.Text.StringBuilder();
+        var lines = csv.Split('\n')
+            .Where(l => !string.IsNullOrWhiteSpace(l))
+            .ToList();
+
+        if (!lines.Any()) return "<p>No data found</p>";
+
+        result.Append("<table class='table table-striped " +
+            "table-bordered table-hover table-sm'>");
+
+        // First row = headers
+        result.Append("<thead class='table-dark'><tr>");
+        var headers = ParseCsvLine(lines[0]);
+        foreach (var header in headers)
+        {
+            result.Append($"<th>{header.Trim()}</th>");
+        }
+        result.Append("</tr></thead><tbody>");
+
+        // Rest = data rows
+        for (int i = 1; i < lines.Count; i++)
+        {
+            var cells = ParseCsvLine(lines[i]);
+            result.Append("<tr>");
+            foreach (var cell in cells)
+            {
+                result.Append($"<td>{cell.Trim()}</td>");
+            }
+            result.Append("</tr>");
+        }
+
+        result.Append("</tbody></table>");
+        return result.ToString();
+    }
+
+    private List<string> ParseCsvLine(string line)
+    {
+        var result = new List<string>();
+        bool inQuotes = false;
+        var current = new System.Text.StringBuilder();
+
+        foreach (char c in line)
+        {
+            if (c == '"')
+            {
+                inQuotes = !inQuotes;
+            }
+            else if (c == ',' && !inQuotes)
+            {
+                result.Add(current.ToString());
+                current.Clear();
+            }
+            else
+            {
+                current.Append(c);
+            }
+        }
+
+        result.Add(current.ToString());
+        return result;
     }
 }

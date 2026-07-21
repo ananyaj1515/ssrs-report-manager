@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SSRSReportManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e143aadfaf3fd2f6480941401c820098b151257")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dcf68157b093aab8348ff02d1b5acf1fce4e0207")]
 [assembly: System.Reflection.AssemblyProductAttribute("SSRSReportManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SSRSReportManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

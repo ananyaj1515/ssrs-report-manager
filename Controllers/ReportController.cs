@@ -62,7 +62,7 @@ public class ReportController : Controller
                 reportPath, parameters,
                 matchingSnapshot.HistoryId);
             ViewBag.IsSnapshot = true;
-            ViewBag.Message = "⚡ Loaded from snapshot";
+            ViewBag.Message = "Loaded from snapshot";
             ViewBag.DebugHistoryId = matchingSnapshot.HistoryId;
             ViewBag.DebugResponse = "Matched existing snapshot";
             ViewBag.DebugSaved = "N/A - used existing snapshot";
@@ -103,7 +103,7 @@ public class ReportController : Controller
             }
 
             ViewBag.IsSnapshot = false;
-            ViewBag.Message = "🔄 Running live report";
+            ViewBag.Message = " Running live report";
         }
 
         ViewBag.ReportHtml = reportHtml;

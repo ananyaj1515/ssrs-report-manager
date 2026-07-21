@@ -1,28 +1,102 @@
 ﻿@model List<SSRSReportManager.Models.ParameterModel>
-
 @{
     ViewData["Title"] = "Report Viewer";
+    string reportName = ((string)ViewBag.ReportPath)
+        .Split('/').LastOrDefault();
 }
 
-<div class="container mt-3">
-    <h2>@ViewBag.ReportPath</h2>
+<div class="container-fluid mt-3">
 
-    <div class="alert @(ViewBag.IsSnapshot == true ?
-                "alert-success" : "alert-info")">
-        @ViewBag.Message
+    @* Header *@
+    <div class="d-flex justify-content-between
+        align-items-center mb-3">
+        <div>
+            <h4 class="mb-0">@reportName</h4>
+            <small class="text-muted">
+                @ViewBag.ReportPath
+            </small>
+        </div>
+        <a href="/Home/Index"
+           class="btn btn-outline-secondary">
+            ← Back to Reports
+        </a>
     </div>
 
-    @* Debug info — remove after testing *@
-    <div class="alert alert-warning">
-        <p>HistoryId: @ViewBag.DebugHistoryId</p>
-        <p>Raw Response: @ViewBag.DebugResponse</p>
+    @* Status Badge *@
+    @if (ViewBag.IsSnapshot == true)
+    {
+        <div class="alert alert-success d-flex
+            align-items-center py-2">
+            <span class="me-2"></span>
+            <div>
+                <strong>Loaded from snapshot</strong
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info d-flex
+            align-items-center py-2">
+            <span class="me-2"></span>
+            <div>
+                <strong>Running live report</strong>
+            </div>
+        </div>
+    }
+
+    @* Parameters Used *@
+    <div class="card mb-3">
+        <div class="card-header py-2">
+            <strong>Parameters Used</strong>
+        </div>
+        <div class="card-body py-2">
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var param in Model)
+                {
+                    <span class="badge bg-secondary p-2">
+                        @param.DisplayName:
+                        @if (param.IsMultiValue)
+                        {
+                            @string.Join(", ",
+                                param.SelectedValues)
+                        }
+                        else
+                        {
+                            @(string.IsNullOrEmpty(
+                                param.DefaultValue)
+                                ? "Not specified"
+                                : param.DefaultValue)
+                        }
+                    </span>
+                }
+            </div>
+        </div>
     </div>
 
-    <a href="/Home/Index" class="btn btn-secondary mb-3">
-        ← Back to Reports
-    </a>
-
-    <div class="report-container mt-3">
-        @Html.Raw(ViewBag.ReportHtml)
+    @* Report Table *@
+    <div class="card">
+        <div class="card-header py-2 d-flex
+            justify-content-between
+            align-items-center">
+            <strong>Results</strong>
+            <small class="text-muted">
+                @DateTime.Now.ToString("dd MMM yyyy HH:mm")
+            </small>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                @Html.Raw(ViewBag.ReportHtml)
+            </div>
+        </div>
     </div>
 </div>
+
+<style>
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+</style>
